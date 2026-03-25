@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbftcabk2bn4v"]
+
+[ext_resource type="Texture2D" uid="uid://5a8d7dj4qx3f" path="res://Character/PH_BodyF_1.png" id="1_xb0x0"]
+[ext_resource type="Script" path="res://Positional.gd" id="2_jk6oy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hj2xk"]
+size = Vector2(35.0135, 47.6762)
+
+[node name="PlayerPosition" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(562, 298)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_xb0x0")
+script = ExtResource("2_jk6oy")
+
+[node name="Camera2D" type="Camera2D" parent="Sprite2D"]
+position = Vector2(-8, 20)
+scale = Vector2(9.40976, -312.804)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(557.502, 308.435)
+rotation = -1.5733
+scale = Vector2(2.20279, -2.2024)
+shape = SubResource("RectangleShape2D_hj2xk")

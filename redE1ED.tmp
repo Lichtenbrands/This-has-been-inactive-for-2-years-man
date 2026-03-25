@@ -1,0 +1,188 @@
+[gd_scene load_steps=9 format=3 uid="uid://bvqs33aoors"]
+
+[ext_resource type="Script" path="res://change body.gd" id="1_f7y7l"]
+[ext_resource type="Script" path="res://character.gd" id="2_k27ha"]
+[ext_resource type="Texture2D" uid="uid://dbgdhiuhot33x" path="res://Character/PH_BodyS_1.png" id="3_rdhwu"]
+[ext_resource type="Texture2D" uid="uid://b1c4ipf24mt02" path="res://Character/PH_Ear_3.png" id="4_vppep"]
+[ext_resource type="Texture2D" uid="uid://cv36edcmmskth" path="res://Character/PH_tail_2.png" id="5_jjeon"]
+[ext_resource type="Texture2D" uid="uid://dlnn2gbuf8yaj" path="res://Character/PH_TabS7_3.png" id="6_gv7f7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyli8"]
+bg_color = Color(0.14902, 0.152941, 0.231373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_li024"]
+bg_color = Color(0.243137, 0.25098, 0.380392, 1)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Background" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1153.0
+offset_bottom = 595.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fyli8")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Character container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(250, 525)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Rows/Character container"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer"]
+layout_mode = 2
+
+[node name="Map container" type="PanelContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="Buttons container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(1133, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Buttons List" type="HBoxContainer" parent="Background/MarginContainer/Rows/Buttons container"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Button4" type="Button" parent="Background/MarginContainer/Rows/Buttons container/Buttons List"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+text = "Next"
+
+[node name="Game text area" type="VBoxContainer" parent="Background/MarginContainer"]
+custom_minimum_size = Vector2(866.825, 525)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Game info" type="PanelContainer" parent="Background/MarginContainer/Game text area"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_li024")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Game text area/Game info"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="GridContainer" type="GridContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer"]
+custom_minimum_size = Vector2(618.305, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+columns = 4
+
+[node name="Label2" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Prefix"
+
+[node name="LineEdit" type="LineEdit" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 0
+placeholder_text = "Fire"
+max_length = 12
+caret_blink = true
+caret_force_displayed = true
+
+[node name="Label" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Pronouns"
+
+[node name="LineEdit2" type="LineEdit" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 0
+max_length = 6
+caret_blink = true
+caret_force_displayed = true
+
+[node name="Label3" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Tail"
+
+[node name="changebody" type="OptionButton" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+layout_mode = 2
+alignment = 1
+item_count = 4
+selected = 3
+popup/item_0/text = "Sleek tail"
+popup/item_0/id = 0
+popup/item_1/text = "Bob tail"
+popup/item_1/id = 1
+popup/item_2/text = "Fluffy tail"
+popup/item_2/id = 2
+popup/item_3/text = "Tufted tail"
+popup/item_3/id = 3
+script = ExtResource("1_f7y7l")
+
+[node name="PanelContainer" type="PanelContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer"]
+custom_minimum_size = Vector2(236.655, 250)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Node2D" type="Node2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer"]
+script = ExtResource("2_k27ha")
+
+[node name="Character" type="Node2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D"]
+position = Vector2(119.225, 130.545)
+
+[node name="Body" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+texture = ExtResource("3_rdhwu")
+
+[node name="Ears" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+texture = ExtResource("4_vppep")
+
+[node name="Fleshtones" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+
+[node name="Tail" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+texture = ExtResource("5_jjeon")
+
+[node name="Tabby" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+texture = ExtResource("6_gv7f7")
+
+[node name="Tortie" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+
+[node name="Point" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+
+[node name="WhiteSpots" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D/Character"]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 853.0
+offset_top = 46.0
+offset_right = 915.0
+offset_bottom = 77.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "testing ears"
+
+[connection signal="item_selected" from="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/changebody" to="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D" method="_on_change_body_item_selected"]
+[connection signal="pressed" from="Button" to="Background/MarginContainer/Game text area/Game info/MarginContainer/PanelContainer/Node2D" method="_on_button_pressed"]

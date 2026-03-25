@@ -1,0 +1,126 @@
+[gd_scene load_steps=8 format=3 uid="uid://smivxh0qv4bc"]
+
+[ext_resource type="Script" path="res://CCText.gd" id="1_bkj6n"]
+[ext_resource type="Script" path="res://Option 1.gd" id="2_xf4rh"]
+[ext_resource type="Script" path="res://Option 2.gd" id="3_l4sdm"]
+[ext_resource type="Script" path="res://Option 3.gd" id="4_cvsq4"]
+[ext_resource type="Script" path="res://option 4.gd" id="5_fkrvg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vn6aq"]
+bg_color = Color(0.14902, 0.152941, 0.231373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhinl"]
+bg_color = Color(0.243137, 0.25098, 0.380392, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vn6aq")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Character container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(250, 525)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Rows/Character container"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer"]
+layout_mode = 2
+
+[node name="Map container" type="PanelContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="Buttons container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(1133, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Buttons List" type="HBoxContainer" parent="Background/MarginContainer/Rows/Buttons container"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="NextCC" type="Button" parent="Background/MarginContainer/Rows/Buttons container/Buttons List"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+text = "Next"
+
+[node name="Game info" type="PanelContainer" parent="Background/MarginContainer"]
+custom_minimum_size = Vector2(875, 525)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vhinl")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Game info"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="CCText" type="RichTextLabel" parent="Background/MarginContainer/Game info/MarginContainer"]
+layout_mode = 2
+script = ExtResource("1_bkj6n")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/Game info/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Option 1" type="Button" parent="Background/MarginContainer/Game info/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+script = ExtResource("2_xf4rh")
+
+[node name="Option 2" type="Button" parent="Background/MarginContainer/Game info/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+script = ExtResource("3_l4sdm")
+
+[node name="Option 3" type="Button" parent="Background/MarginContainer/Game info/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+disabled = true
+script = ExtResource("4_cvsq4")
+
+[node name="option 4" type="Button" parent="Background/MarginContainer/Game info/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+disabled = true
+script = ExtResource("5_fkrvg")
+
+[connection signal="pressed" from="Background/MarginContainer/Rows/Buttons container/Buttons List/NextCC" to="Background/MarginContainer/Game info/MarginContainer/CCText" method="_on_button_4_pressed"]
+[connection signal="pressed" from="Background/MarginContainer/Game info/MarginContainer/VBoxContainer/Option 1" to="Background/MarginContainer/Game info/MarginContainer/CCText" method="_on_option_1_pressed"]
+[connection signal="pressed" from="Background/MarginContainer/Game info/MarginContainer/VBoxContainer/Option 2" to="Background/MarginContainer/Game info/MarginContainer/CCText" method="_on_option_2_pressed"]
+[connection signal="pressed" from="Background/MarginContainer/Game info/MarginContainer/VBoxContainer/Option 3" to="Background/MarginContainer/Game info/MarginContainer/CCText" method="_on_option_3_pressed"]
+[connection signal="pressed" from="Background/MarginContainer/Game info/MarginContainer/VBoxContainer/option 4" to="Background/MarginContainer/Game info/MarginContainer/CCText" method="_on_option_4_pressed"]

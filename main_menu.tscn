@@ -1,0 +1,106 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpsaog07ek2e6"]
+
+[ext_resource type="Texture2D" uid="uid://cpw7kowt1ttqb" path="res://forest_summforest.jpeg" id="1_pu24p"]
+[ext_resource type="Script" path="res://Scripts/New game button.gd" id="2_2mngi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rit11"]
+bg_color = Color(0.14902, 0.152941, 0.231373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8udjg"]
+bg_color = Color(0.14902, 0.219608, 0.14902, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.615686, 0.65098, 0.443137, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_splv2"]
+bg_color = Color(0.156863, 0.219608, 0.0823529, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_it135"]
+bg_color = Color(0.109804, 0.14902, 0.0588235, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rit11")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Background/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 625)
+layout_mode = 2
+texture = ExtResource("1_pu24p")
+expand_mode = 3
+
+[node name="GridContainer" type="GridContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/v_separation = 150
+
+[node name="PanelContainer" type="PanelContainer" parent="Background/MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_8udjg")
+
+[node name="Label" type="Label" parent="Background/MarginContainer/GridContainer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.0352941, 0.0509804, 0.0352941, 1)
+theme_override_font_sizes/font_size = 155
+text = "WC Test Game"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/GridContainer"]
+custom_minimum_size = Vector2(750, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="New game button" type="Button" parent="Background/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_splv2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_it135")
+text = "New Game
+"
+script = ExtResource("2_2mngi")
+
+[node name="New game button2" type="Button" parent="Background/MarginContainer/GridContainer/VBoxContainer"]
+layout_mode = 2
+text = "Load"
+
+[node name="New game button3" type="Button" parent="Background/MarginContainer/GridContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+
+[node name="New game button4" type="Button" parent="Background/MarginContainer/GridContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quit"

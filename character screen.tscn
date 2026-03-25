@@ -1,0 +1,384 @@
+[gd_scene load_steps=16 format=3 uid="uid://71sohm8pf7oe"]
+
+[ext_resource type="Script" path="res://Scripts/Character Description.gd" id="1_tlhvb"]
+[ext_resource type="Texture2D" uid="uid://dwqqjaovkmrbd" path="res://Textures/progress bar texture progress.png" id="2_xu7y3"]
+[ext_resource type="Script" path="res://Scripts/StrListing.gd" id="3_hi667"]
+[ext_resource type="Script" path="res://Scripts/Str total.gd" id="3_lri7y"]
+[ext_resource type="Script" path="res://Scripts/AgiListing.gd" id="4_aubql"]
+[ext_resource type="Script" path="res://Agi total.gd" id="5_75idt"]
+[ext_resource type="Script" path="res://ConListing.gd" id="6_60yof"]
+[ext_resource type="Script" path="res://IntListing.gd" id="6_sqds7"]
+[ext_resource type="Script" path="res://INT total.gd" id="7_2nca0"]
+[ext_resource type="Script" path="res://Con total.gd" id="7_r3hed"]
+[ext_resource type="Script" path="res://KindvsCruel.gd" id="11_h24ve"]
+[ext_resource type="Script" path="res://KindLabel.gd" id="12_qo4od"]
+[ext_resource type="Script" path="res://Cruel Label.gd" id="13_fjvn3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nte6t"]
+bg_color = Color(0.14902, 0.152941, 0.231373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gjx6"]
+bg_color = Color(0.243137, 0.25098, 0.380392, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nte6t")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Character container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(250, 525)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Rows/Character container"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer"]
+layout_mode = 2
+
+[node name="Map container" type="PanelContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="Buttons container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(1133, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Buttons List" type="HBoxContainer" parent="Background/MarginContainer/Rows/Buttons container"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Button4" type="Button" parent="Background/MarginContainer/Rows/Buttons container/Buttons List"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+text = "Next"
+
+[node name="Game text area" type="VBoxContainer" parent="Background/MarginContainer"]
+custom_minimum_size = Vector2(866.825, 525)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Game info" type="PanelContainer" parent="Background/MarginContainer/Game text area"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5gjx6")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Game text area/Game info"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="GridContainer" type="GridContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer"]
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_vertical = 8
+columns = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+custom_minimum_size = Vector2(431.452, 250)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Node2D" type="Node2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/PanelContainer"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/PanelContainer/Node2D"]
+
+[node name="Stat Box" type="VBoxContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+custom_minimum_size = Vector2(425, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsDisplay" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Stats"
+
+[node name="StrListing" type="TextureProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box"]
+texture_repeat = 1
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+size_flags_vertical = 4
+nine_patch_stretch = true
+texture_under = ExtResource("2_xu7y3")
+texture_progress = ExtResource("2_xu7y3")
+tint_under = Color(0.329412, 0.329412, 0.329412, 1)
+tint_progress = Color(0.8, 0.854902, 1, 1)
+script = ExtResource("3_hi667")
+
+[node name="Str total" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/StrListing"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -41.675
+offset_top = -17.5
+offset_right = -1.67499
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+script = ExtResource("3_lri7y")
+
+[node name="Stat name" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/StrListing"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.256
+anchor_bottom = 0.256
+offset_left = 1.32501
+offset_top = -3.52
+offset_right = 50.325
+offset_bottom = 32.48
+theme_override_font_sizes/font_size = 25
+text = "STR"
+vertical_alignment = 1
+
+[node name="AgiListing" type="TextureProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box"]
+texture_repeat = 1
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+size_flags_vertical = 4
+nine_patch_stretch = true
+texture_under = ExtResource("2_xu7y3")
+texture_progress = ExtResource("2_xu7y3")
+tint_under = Color(0.329412, 0.329412, 0.329412, 1)
+tint_progress = Color(0.8, 0.854902, 1, 1)
+script = ExtResource("4_aubql")
+
+[node name="Agi total" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/AgiListing"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -41.675
+offset_top = -17.5
+offset_right = -1.67499
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+script = ExtResource("5_75idt")
+
+[node name="Agi name" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/AgiListing"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.256
+anchor_bottom = 0.256
+offset_left = 1.32501
+offset_top = -3.52
+offset_right = 50.325
+offset_bottom = 32.48
+theme_override_font_sizes/font_size = 25
+text = "AGI"
+vertical_alignment = 1
+
+[node name="ConListing" type="TextureProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box"]
+texture_repeat = 1
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+size_flags_vertical = 4
+nine_patch_stretch = true
+texture_under = ExtResource("2_xu7y3")
+texture_progress = ExtResource("2_xu7y3")
+tint_under = Color(0.329412, 0.329412, 0.329412, 1)
+tint_progress = Color(0.8, 0.854902, 1, 1)
+script = ExtResource("6_60yof")
+
+[node name="Con total" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/ConListing"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -41.675
+offset_top = -17.5
+offset_right = -1.67499
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+script = ExtResource("7_r3hed")
+
+[node name="Con name" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/ConListing"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.256
+anchor_bottom = 0.256
+offset_left = 1.32501
+offset_top = -3.52
+offset_right = 50.325
+offset_bottom = 32.48
+theme_override_font_sizes/font_size = 25
+text = "Con"
+vertical_alignment = 1
+
+[node name="IntListing" type="TextureProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box"]
+texture_repeat = 1
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+size_flags_vertical = 4
+nine_patch_stretch = true
+texture_under = ExtResource("2_xu7y3")
+texture_progress = ExtResource("2_xu7y3")
+tint_under = Color(0.329412, 0.329412, 0.329412, 1)
+tint_progress = Color(0.8, 0.854902, 1, 1)
+script = ExtResource("6_sqds7")
+
+[node name="INT total" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/IntListing"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -41.675
+offset_top = -17.5
+offset_right = -1.67499
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+script = ExtResource("7_2nca0")
+
+[node name="INT name" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/Stat Box/IntListing"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.256
+anchor_bottom = 0.256
+offset_left = 1.32501
+offset_top = -3.52
+offset_right = 50.325
+offset_bottom = 32.48
+theme_override_font_sizes/font_size = 25
+text = "INT"
+vertical_alignment = 1
+
+[node name="Character Description" type="RichTextLabel" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+custom_minimum_size = Vector2(0, 267)
+layout_mode = 2
+shortcut_keys_enabled = false
+script = ExtResource("1_tlhvb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer"]
+layout_mode = 2
+
+[node name="Personality Display" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Personality"
+horizontal_alignment = 1
+
+[node name="KindvsCruel" type="TextureProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("2_xu7y3")
+texture_progress = ExtResource("2_xu7y3")
+tint_under = Color(0.329412, 0.329412, 0.329412, 1)
+tint_progress = Color(0.8, 0.854902, 1, 1)
+script = ExtResource("11_h24ve")
+
+[node name="KindLabel" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer/KindvsCruel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 25
+script = ExtResource("12_qo4od")
+
+[node name="Cruel Label" type="Label" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer/KindvsCruel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -17.5
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+script = ExtResource("13_fjvn3")
+
+[node name="old" type="ProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 50.0
+allow_lesser = true
+show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 50.0
+allow_lesser = true
+fill_mode = 1
+show_percentage = false
+
+[node name="ProgressBar3" type="ProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 50.0
+allow_lesser = true
+fill_mode = 1
+show_percentage = false
+
+[node name="ProgressBar4" type="ProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 50.0
+allow_lesser = true
+fill_mode = 1
+show_percentage = false
+
+[node name="ProgressBar5" type="ProgressBar" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+value = 50.0
+allow_lesser = true
+fill_mode = 1
+show_percentage = false

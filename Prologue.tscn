@@ -1,0 +1,140 @@
+[gd_scene load_steps=8 format=3 uid="uid://cbu2ueswt6h8"]
+
+[ext_resource type="Script" path="res://Scripts/Prologue text.gd" id="1_4jj1f"]
+[ext_resource type="Script" path="res://Scripts/Next.gd" id="2_db7i1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcnou"]
+bg_color = Color(0.14902, 0.152941, 0.231373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cx61c"]
+bg_color = Color(0.243137, 0.25098, 0.380392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7o4ol"]
+bg_color = Color(0.580392, 0.690196, 0.988235, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2kw6m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vigg6"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tcnou")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Game text area" type="VBoxContainer" parent="Background/MarginContainer"]
+custom_minimum_size = Vector2(874.46, 525)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Game info" type="PanelContainer" parent="Background/MarginContainer/Game text area"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cx61c")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Game text area/Game info"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Prologue 1" type="HBoxContainer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer"]
+layout_mode = 2
+
+[node name="Prologuetext" type="RichTextLabel" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/Prologue 1"]
+custom_minimum_size = Vector2(875, 500)
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam non congue leo, et placerat ipsum. Vivamus pretium mi vel felis euismod, et tempus quam finibus. Etiam volutpat dui id ultrices vulputate. Sed sed dui nec magna lacinia lobortis at at ligula. Etiam et nisl non est ultrices rhoncus eget eu odio. Donec ut tempus ligula. Fusce auctor nisi a lorem ultrices, ut dapibus augue ultrices. Morbi tellus leo, dictum vitae elit at, cursus dictum elit. Fusce tincidunt scelerisque pretium. Nam maximus hendrerit pulvinar. Pellentesque eleifend condimentum metus sit amet efficitur. Mauris accumsan lacinia nunc euismod malesuada.
+
+Cras eros ligula, feugiat ut sagittis non, interdum at erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec eleifend, nibh sit amet pharetra fringilla, risus leo elementum ipsum, nec rhoncus sem velit a justo. Ut turpis massa, faucibus quis suscipit id, faucibus consequat justo. Nullam laoreet orci mi, eu placerat dolor faucibus vehicula. Praesent sed massa at massa rhoncus aliquam eget eget est. Aliquam nec diam nulla. Phasellus ultrices, diam imperdiet ultricies ullamcorper, tellus odio eleifend mi, et mollis dui ante a justo. Aliquam vulputate sodales elit vel consectetur. Cras eget hendrerit nulla."
+visible_characters = 0
+visible_ratio = 0.0
+script = ExtResource("1_4jj1f")
+
+[node name="Timer" type="Timer" parent="Background/MarginContainer/Game text area/Game info/MarginContainer/Prologue 1/Prologuetext"]
+wait_time = 0.05
+autostart = true
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Character container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(250, 525)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MarginContainer/Rows/Character container"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Background/MarginContainer/Rows/Character container/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="Buttons container" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(1133, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Buttons List" type="HBoxContainer" parent="Background/MarginContainer/Rows/Buttons container"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Next" type="Button" parent="Background/MarginContainer/Rows/Buttons container/Buttons List"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.596078, 0.705882, 0.980392, 1)
+theme_override_colors/font_disabled_color = Color(0.145098, 0.172549, 0.239216, 1)
+text = "Next"
+script = ExtResource("2_db7i1")
+
+[node name="Input Area3D" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7o4ol")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/Rows/Input Area3D"]
+layout_mode = 2
+
+[node name="Caret" type="Label" parent="Background/MarginContainer/Rows/Input Area3D/HBoxContainer"]
+layout_mode = 2
+text = " > "
+
+[node name="Input" type="LineEdit" parent="Background/MarginContainer/Rows/Input Area3D/HBoxContainer"]
+custom_minimum_size = Vector2(1111, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2kw6m")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vigg6")
+
+[connection signal="finished" from="Background/MarginContainer/Game text area/Game info/MarginContainer/Prologue 1/Prologuetext" to="Background/MarginContainer/Rows/Buttons container/Buttons List/Next" method="_on_prologuetext_finished"]
+[connection signal="timeout" from="Background/MarginContainer/Game text area/Game info/MarginContainer/Prologue 1/Prologuetext/Timer" to="Background/MarginContainer/Game text area/Game info/MarginContainer/Prologue 1/Prologuetext" method="_on_timer_timeout"]
+[connection signal="pressed" from="Background/MarginContainer/Rows/Buttons container/Buttons List/Next" to="Background/MarginContainer/Game text area/Game info/MarginContainer/Prologue 1/Prologuetext" method="_on_next_pressed"]
